@@ -1,0 +1,143 @@
+---
+import { practice } from '../data/site';
+
+const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
+---
+
+<section id="atuacao" class="section">
+  <div class="container">
+    <div class="reveal">
+      <p class="kicker">{practice.kicker}</p>
+      <h2 class="section-title">{practice.title}</h2>
+      <p class="section-intro">{practice.intro}</p>
+    </div>
+
+    <div class="grid">
+      {
+        practice.areas.map((area, i) => (
+          <article class="card reveal" style={`--d:${0.06 * (i % 3)}s`}>
+            <span class="roman" aria-hidden="true">{roman[i]}</span>
+            <h3>{area.title}</h3>
+            <p>{area.text}</p>
+            <p class="where">
+              <span>Vivência</span>
+              {area.where}
+            </p>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="skills reveal">
+      <h3>{practice.skillsTitle}</h3>
+      <ul>
+        {practice.skills.map((skill) => <li>{skill}</li>)}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.4rem;
+    margin-top: clamp(2.5rem, 6vw, 4rem);
+  }
+
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 2rem 1.8rem 1.8rem;
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    box-shadow: var(--shadow);
+  }
+  .card:hover {
+    border-color: var(--brass-soft);
+    box-shadow: 0 1px 0 rgba(21, 32, 51, 0.04), 0 18px 38px -22px rgba(21, 32, 51, 0.42);
+  }
+
+  .roman {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.5rem;
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--brass-soft);
+  }
+
+  .card h3 {
+    max-width: 18ch;
+    margin-bottom: 0.9rem;
+    font-family: var(--serif);
+    font-size: 1.65rem;
+    font-weight: 600;
+    line-height: 1.12;
+    color: var(--ink);
+  }
+  .card > p:not(.where) {
+    font-size: 0.98rem;
+    color: var(--body);
+  }
+
+  .where {
+    margin-top: auto;
+    padding-top: 1.2rem;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .where span {
+    display: block;
+    margin-bottom: 0.25rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--brass);
+  }
+
+  .skills {
+    margin-top: clamp(2.5rem, 6vw, 4rem);
+    text-align: center;
+  }
+  .skills h3 {
+    margin-bottom: 1.1rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .skills ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+  }
+  .skills li {
+    padding: 0.4rem 0.95rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    font-size: 0.92rem;
+    color: var(--body);
+    background: rgba(251, 249, 244, 0.7);
+  }
+
+  @media (max-width: 1000px) {
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 640px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

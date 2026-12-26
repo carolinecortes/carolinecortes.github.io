@@ -1,0 +1,239 @@
+---
+import { hero, site } from '../data/site';
+---
+
+<section id="inicio" class="hero">
+  <span class="watermark" aria-hidden="true">§</span>
+
+  <div class="container layout">
+    <div class="copy">
+      <p class="eyebrow reveal">{hero.eyebrow}</p>
+      <h1 class="reveal" style="--d:.08s">
+        <span>Caroline</span>
+        <span>Cortes <em> de Souza</em></span>
+      </h1>
+      <p class="lead reveal" style="--d:.16s">{hero.lead}</p>
+      <p class="text reveal" style="--d:.24s">{hero.text}</p>
+
+      <div class="actions reveal" style="--d:.32s">
+        <a
+          class="btn"
+          href={`mailto:${site.email}`}
+        >
+          Entrar em contato
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+        </a>
+        <a class="btn btn--ghost" href="#trajetoria">Conhecer a trajetória</a>
+      </div>
+    </div>
+
+    <div class="seal reveal" style="--d:.2s" aria-hidden="true">
+      <svg class="ring" viewBox="0 0 400 400">
+        <defs>
+          <path id="ring-path" d="M200,200 m-166,0 a166,166 0 1,1 332,0 a166,166 0 1,1 -332,0" />
+        </defs>
+        <circle cx="200" cy="200" r="196" fill="none" stroke="var(--rule)" stroke-width="1" />
+        <circle cx="200" cy="200" r="136" fill="none" stroke="var(--rule)" stroke-width="1" />
+        <text font-size="13.5" letter-spacing="4.2" fill="var(--brass)" font-family="var(--sans)" font-weight="600">
+          <textPath href="#ring-path" textLength="1034" lengthAdjust="spacing">{hero.ringText}</textPath>
+        </text>
+      </svg>
+      <div class="core">
+        {
+          site.photo ? (
+            <img src={site.photo} alt="" width="320" height="320" />
+          ) : (
+            <span class="monogram">CC</span>
+          )
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <ul class="stats">
+      {
+        hero.stats.map((stat, i) => (
+          <li class="reveal" style={`--d:${0.1 * i}s`}>
+            <strong>{stat.value}</strong>
+            <span>{stat.label}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: clip;
+    padding: clamp(3rem, 8vh, 5.5rem) 0 clamp(2.5rem, 6vh, 4rem);
+  }
+
+  .watermark {
+    position: absolute;
+    top: -6rem;
+    right: -2rem;
+    font-family: var(--serif);
+    font-size: clamp(22rem, 44vw, 40rem);
+    line-height: 1;
+    color: var(--brass);
+    opacity: 0.045;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .layout {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.8fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+  }
+
+  .eyebrow {
+    margin-bottom: 1.6rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--brass);
+  }
+
+  h1 {
+    display: flex;
+    flex-direction: column;
+    font-family: var(--serif);
+    font-size: clamp(3.4rem, 8vw, 6.6rem);
+    font-weight: 500;
+    line-height: 0.96;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+  h1 em {
+    font-size: 0.5em;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--brass);
+    letter-spacing: 0;
+  }
+
+  .lead {
+    margin-top: 1.8rem;
+    font-family: var(--serif);
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+    font-style: italic;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+
+  .text {
+    max-width: 58ch;
+    margin-top: 1.3rem;
+    font-size: 1.12rem;
+    color: var(--body);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    margin-top: 2.2rem;
+  }
+
+  /* Selo: anel de texto + núcleo com monograma (ou retrato) */
+  .seal {
+    position: relative;
+    width: min(400px, 78vw);
+    aspect-ratio: 1;
+    justify-self: center;
+  }
+  .ring {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    animation: ring-turn 180s linear infinite; /* uma volta a cada 3 minutos */
+  }
+  .core {
+    position: absolute;
+    inset: 17%;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border-radius: 50%;
+    background: var(--card);
+    border: 1px solid var(--brass-soft);
+    box-shadow: var(--shadow);
+  }
+  .core img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .monogram {
+    font-family: var(--serif);
+    font-size: clamp(3.5rem, 9vw, 5.6rem);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+  }
+
+  @keyframes ring-turn {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    margin-top: clamp(3rem, 7vh, 5rem);
+    border-top: 1px solid var(--rule);
+  }
+  .stats li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 1.6rem 1.4rem 0.4rem 0;
+  }
+  .stats li + li {
+    padding-left: 1.4rem;
+    border-left: 1px solid var(--rule);
+  }
+  .stats strong {
+    font-family: var(--serif);
+    font-size: clamp(2.4rem, 4vw, 3.4rem);
+    font-weight: 500;
+    line-height: 1;
+    color: var(--ink);
+  }
+  .stats span {
+    max-width: 26ch;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+
+  @media (max-width: 900px) {
+    .layout {
+      grid-template-columns: 1fr;
+    }
+    .seal {
+      order: -1;
+      width: min(260px, 62vw);
+    }
+    .stats {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .stats li:nth-child(3) {
+      padding-left: 0;
+      border-left: 0;
+    }
+    .stats li:nth-child(n + 3) {
+      border-top: 1px solid var(--rule);
+      margin-top: 1.2rem;
+    }
+  }
+</style>

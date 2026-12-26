@@ -1,0 +1,75 @@
+---
+import '@fontsource/cormorant-garamond/400.css';
+import '@fontsource/cormorant-garamond/400-italic.css';
+import '@fontsource/cormorant-garamond/500.css';
+import '@fontsource/cormorant-garamond/600.css';
+import '@fontsource/source-sans-3/400.css';
+import '@fontsource/source-sans-3/600.css';
+import '../styles/global.css';
+import { site } from '../data/site';
+
+const { title = site.meta.title, description = site.meta.description } = Astro.props;
+const canonical = new URL('/', site.url).href;
+const ogImage = new URL('/og-image.png', site.url).href;
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  url: canonical,
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Universidade Federal de Juiz de Fora' },
+  knowsAbout: [
+    'Direito Penal',
+    'Direito Processual Penal',
+    'Direito Público',
+    'Direito de Família e Sucessões',
+    'Direito Empresarial',
+    'Direito Civil'
+  ]
+};
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content={site.meta.keywords} />
+    <meta name="author" content={site.name} />
+    <meta name="theme-color" content="#f6f2ea" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+    <!-- Habilita a revelação suave apenas quando há JavaScript. -->
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <div class="reading-progress" aria-hidden="true"></div>
+    <canvas id="ambient" aria-hidden="true"></canvas>
+
+    <slot />
+
+    <script>
+      import '../scripts/ui.js';
+      import '../scripts/ambient.js';
+    </script>
+  </body>
+</html>
