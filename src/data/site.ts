@@ -17,6 +17,18 @@ export const site = {
   }
 };
 
+/**
+ * Google Analytics. Use apenas UMA das formas:
+ *  - ga4: ID de medição do GA4 (G-XXXXXXXXXX), instalado direto via gtag.js (padrão).
+ *  - gtm: ID do contêiner do Tag Manager (GTM-XXXXXXX). Se preenchido, substitui o ga4 para
+ *    evitar contagem em duplicidade; nesse caso a tag do GA4 precisa existir dentro do contêiner.
+ * Só é carregado no site publicado (npm run build), nunca no npm run dev.
+ */
+export const analytics = {
+  ga4: 'G-G1XD9X7S28',
+  gtm: '' // contêiner disponível: GTM-WRCS73T5
+};
+
 export const nav = [
   { href: '#perfil', label: 'Perfil' },
   { href: '#atuacao', label: 'Atuação' },

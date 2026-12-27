@@ -6,11 +6,16 @@ import '@fontsource/cormorant-garamond/600.css';
 import '@fontsource/source-sans-3/400.css';
 import '@fontsource/source-sans-3/600.css';
 import '../styles/global.css';
-import { site } from '../data/site';
+import { site, analytics } from '../data/site';
 
 const { title = site.meta.title, description = site.meta.description } = Astro.props;
 const canonical = new URL('/', site.url).href;
 const ogImage = new URL('/og-image.jpg?v=2', site.url).href;
+
+// Analytics apenas no site publicado; GTM tem prioridade sobre o gtag direto (evita duplicidade).
+const isProd = import.meta.env.PROD;
+const useGtm = isProd && Boolean(analytics.gtm);
+const useGa4 = isProd && !analytics.gtm && Boolean(analytics.ga4);
 
 const personSchema = {
   '@context': 'https://schema.org',
@@ -59,12 +64,57 @@ const personSchema = {
     <meta name="twitter:image" content={ogImage} />
 
     <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+
+    {
+      useGa4 && (
+        <>
+          <script async src={`https://www.googletagmanager.com/gtag/js?id=${analytics.ga4}`} />
+          <script is:inline define:vars={{ id: analytics.ga4 }}>
+            window.dataLayer = window.dataLayer || [];
+            function gtag() {
+              dataLayer.push(arguments);
+            }
+            gtag('js', new Date());
+            gtag('config', id);
+          </script>
+        </>
+      )
+    }
+    {
+      useGtm && (
+        <script is:inline define:vars={{ id: analytics.gtm }}>
+          (function (w, d, s, l, i) {
+            w[l] = w[l] || [];
+            w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+            var f = d.getElementsByTagName(s)[0],
+              j = d.createElement(s),
+              dl = l != 'dataLayer' ? '&l=' + l : '';
+            j.async = true;
+            j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+            f.parentNode.insertBefore(j, f);
+          })(window, document, 'script', 'dataLayer', id);
+        </script>
+      )
+    }
     <!-- Habilita a revelação suave apenas quando há JavaScript. -->
     <script is:inline>
       document.documentElement.classList.add('js');
     </script>
   </head>
   <body>
+    {
+      useGtm && (
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${analytics.gtm}`}
+            height="0"
+            width="0"
+            style="display:none;visibility:hidden"
+            title="Google Tag Manager"
+          />
+        </noscript>
+      )
+    }
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
     <div class="reading-progress" aria-hidden="true"></div>
     <canvas id="ambient" aria-hidden="true"></canvas>
