@@ -10,7 +10,7 @@ import { site } from '../data/site';
 
 const { title = site.meta.title, description = site.meta.description } = Astro.props;
 const canonical = new URL('/', site.url).href;
-const ogImage = new URL('/og-image.png', site.url).href;
+const ogImage = new URL('/og-image.jpg?v=2', site.url).href;
 
 const personSchema = {
   '@context': 'https://schema.org',
@@ -49,6 +49,10 @@ const personSchema = {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${site.name}: Direito Público, Penal e Família`} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
